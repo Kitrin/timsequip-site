@@ -216,18 +216,35 @@ footer.site nav a:hover{color:var(--on-dark)}
 
 /* Equipment catalog */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.jump{position:sticky;top:calc(env(safe-area-inset-top,0px) + 81px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
-.jump .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-block:.7rem;scrollbar-width:thin}
-.jump a{flex:none;font-size:.85rem;text-decoration:none;color:var(--steel);border:1px solid var(--line);padding:.35rem .7rem;white-space:nowrap}
-.jump a:hover{color:var(--fg);border-color:var(--blue)}
-.jump a.jump-brand{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
-@media (max-width:560px){.jump{top:calc(env(safe-area-inset-top,0px) + 73px)}}
-.brand-sec,.cat{scroll-margin-top:150px}
-.brand-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:2.2rem}
-.brand-head h2{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;text-transform:uppercase;margin-top:.5rem}
-.brand-head p{color:var(--steel)}
+.catalog-band{padding-block:3.5rem 5rem}
+.catalog{display:grid;grid-template-columns:250px 1fr;gap:3rem;align-items:start}
+.catalog-main{min-width:0;display:grid;gap:4rem}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 100px);max-height:calc(100vh - 120px);overflow-y:auto}
+.side-box summary{display:none}
+.side nav{display:grid;gap:1.6rem}
+.side-group ul{list-style:none;margin:.5rem 0 0;padding:0;display:grid;border-left:1px solid var(--line)}
+.side-brand{display:block;font-family:var(--font-display);font-weight:800;font-size:1.25rem;text-transform:uppercase;text-decoration:none;color:var(--fg)}
+.side-group li a{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.42rem .8rem;margin-left:-1px;border-left:2px solid transparent;font-size:.93rem;color:var(--steel);text-decoration:none}
+.side-group li a span{font-family:var(--font-mono);font-size:.72rem;color:var(--steel);opacity:.8}
+.side-group li a:hover{color:var(--fg)}
+.side-group li a.active{color:var(--blue);border-left-color:var(--blue);font-weight:600}
+.brand-sec,.cat{scroll-margin-top:100px}
+.brand-head{display:grid;gap:.6rem;margin-bottom:1.8rem}
+.brand-head h2{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;text-transform:uppercase}
+.brand-head p{color:var(--steel);max-width:44rem}
 .brand-head .textlink{font-size:1rem;margin-left:.3rem;white-space:nowrap}
-@media (max-width:760px){.brand-head{grid-template-columns:1fr;gap:1rem}}
+@media (max-width:900px){
+  .catalog{grid-template-columns:1fr;gap:2rem}
+  .side{position:static;max-height:none;overflow:visible}
+  .side-box{border:1px solid var(--line);background:var(--panel)}
+  .side-box summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none;padding:1rem 1.1rem;font-family:var(--font-display);font-weight:700;font-size:1.2rem;text-transform:uppercase}
+  .side-box summary::-webkit-details-marker{display:none}
+  .side-box summary::after{content:"+";font-family:var(--font-mono);color:var(--blue)}
+  .side-box[open] summary::after{content:"\2212"}
+  .side-box nav{padding:0 1.1rem 1.1rem;grid-template-columns:1fr 1fr;gap:1.2rem}
+  .brand-sec,.cat{scroll-margin-top:90px}
+}
+@media (max-width:560px){.side-box nav{grid-template-columns:1fr}}
 .cats{display:grid;gap:2.2rem}
 .cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--fg);padding-bottom:.5rem}
 .cat-head h3{font-size:1.6rem;font-weight:800;text-transform:uppercase}

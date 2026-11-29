@@ -37,5 +37,17 @@
       });
     });
   }
+  var box=document.getElementById('sideBox');
+  if(box){
+    var mq=window.matchMedia('(max-width:900px)');
+    function setOpen(){ if(mq.matches) box.removeAttribute('open'); else box.setAttribute('open',''); }
+    setOpen(); if(mq.addEventListener) mq.addEventListener('change',setOpen);
+    box.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ if(mq.matches) box.removeAttribute('open'); });});
+    var links={}; box.querySelectorAll('li a[data-sec]').forEach(function(a){links[a.getAttribute('data-sec')]=a;});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ for(var k in links) links[k].classList.remove('active'); var l=links[e.target.id]; if(l) l.classList.add('active'); }});},{rootMargin:'-110px 0px -65% 0px'});
+      document.querySelectorAll('.cat').forEach(function(c){io.observe(c);});
+    }
+  }
   function sel(b){var a=b.closest('.reach-card').querySelector('.big');var r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r);}
 })();
