@@ -1,0 +1,4 @@
+# GitHub Pages builds this with Jekyll.
+# Page sources live in /pages; each sets its clean URL with permalink.
+plugins:
+  - jekyll-redirect-from
