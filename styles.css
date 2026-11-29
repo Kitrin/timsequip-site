@@ -214,6 +214,10 @@ footer.site nav a{text-decoration:none}
 footer.site nav a:hover{color:var(--on-dark)}
 .legal{flex-basis:100%;border-top:1px solid var(--hero-line);padding-top:1.2rem;font-size:.78rem;line-height:1.5}
 
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto;display:flex;flex-direction:column}
+body>main>:last-child{flex:1 0 auto}
+body>header.top,body>footer.site{flex-shrink:0}
 /* Equipment catalog */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .catalog-band{padding-block:3.5rem 5rem}
