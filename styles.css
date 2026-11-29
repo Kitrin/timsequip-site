@@ -214,6 +214,39 @@ footer.site nav a{text-decoration:none}
 footer.site nav a:hover{color:var(--on-dark)}
 .legal{flex-basis:100%;border-top:1px solid var(--hero-line);padding-top:1.2rem;font-size:.78rem;line-height:1.5}
 
+/* Equipment catalog */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jump{position:sticky;top:calc(env(safe-area-inset-top,0px) + 81px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-block:.7rem;scrollbar-width:thin}
+.jump a{flex:none;font-size:.85rem;text-decoration:none;color:var(--steel);border:1px solid var(--line);padding:.35rem .7rem;white-space:nowrap}
+.jump a:hover{color:var(--fg);border-color:var(--blue)}
+.jump a.jump-brand{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+@media (max-width:560px){.jump{top:calc(env(safe-area-inset-top,0px) + 73px)}}
+.brand-sec,.cat{scroll-margin-top:150px}
+.brand-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:2.2rem}
+.brand-head h2{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;text-transform:uppercase;margin-top:.5rem}
+.brand-head p{color:var(--steel)}
+.brand-head .textlink{font-size:1rem;margin-left:.3rem;white-space:nowrap}
+@media (max-width:760px){.brand-head{grid-template-columns:1fr;gap:1rem}}
+.cats{display:grid;gap:2.2rem}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--fg);padding-bottom:.5rem}
+.cat-head h3{font-size:1.6rem;font-weight:800;text-transform:uppercase}
+.cat-head .count{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);white-space:nowrap}
+.prods{list-style:none;margin:0;padding:0}
+.prod{display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.prod-txt{display:grid;gap:.15rem;min-width:0}
+.prod-txt b{font-family:var(--font-display);font-size:1.3rem;font-weight:700;line-height:1.15}
+.prod-txt span{color:var(--steel);font-size:.95rem}
+.prod-act{display:flex;align-items:center;gap:1.2rem}
+.btn.sm{padding:.5rem .9rem;font-size:.92rem}
+.prod-link{font-size:.9rem;color:var(--blue);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent}
+.prod-link:hover{border-bottom-color:currentColor}
+@media (max-width:640px){
+  .prod{grid-template-columns:1fr;gap:.7rem}
+  .prod-act{justify-content:space-between}
+  .prod-act .btn{flex:1;justify-content:center}
+}
+
 .mark .logo{display:block;height:64px;width:auto;max-width:none}
 @media (max-width:560px){.mark .logo{height:56px}}
 .training{background:#3d5cf0}
