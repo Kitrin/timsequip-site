@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://timsequip.com/</loc></url>
-  <url><loc>https://timsequip.com/about.html</loc></url>
-  <url><loc>https://timsequip.com/equipment.html</loc></url>
-  <url><loc>https://timsequip.com/training.html</loc></url>
-  <url><loc>https://timsequip.com/contact.html</loc></url>
+  <url><loc>https://timsequip.com/about/</loc></url>
+  <url><loc>https://timsequip.com/equipment/</loc></url>
+  <url><loc>https://timsequip.com/training/</loc></url>
+  <url><loc>https://timsequip.com/contact/</loc></url>
 </urlset>

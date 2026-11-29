@@ -9,34 +9,6 @@
       try{navigator.clipboard.writeText(t).then(done,function(){sel(b);});}catch(e){sel(b);}
     });
   });
-  var form=document.getElementById('quoteForm'), note=document.getElementById('formNote');
-  if(form){
-    var live=/(^|\.)timsequip\.com$|\.pages\.dev$/.test(location.hostname)&&form.action.indexOf('FORM_ID')<0;
-    try{var want=(location.hash||'').replace('#','');var map={tire:'c-tire',balancers:'c-bal',alignment:'c-align',brakes:'c-brake',adas:'c-adas',gaither:'c-gaither',training:'c-train'};if(map[want])document.getElementById(map[want]).checked=true;}catch(e){}
-    form.addEventListener('submit',function(e){
-      var name=form.elements['name'].value.trim(), email=form.elements['email'].value.trim();
-      if(!name||!/^\S+@\S+\.\S+$/.test(email)){
-        e.preventDefault();
-        note.textContent='Add your name and a valid email so we can get back to you.';
-        note.hidden=false;(name?form.elements['email']:form.elements['name']).focus();return;
-      }
-      if(!live){
-        e.preventDefault();
-        note.textContent='This is the preview copy of the site, so nothing was sent. On timsequip.com this form emails Timsequipment@gmail.com.';
-        note.hidden=false;return;
-      }
-      e.preventDefault();
-      var btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='Sending...';
-      fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){
-        if(r.ok){location.href='/thanks.html';return;}
-        throw new Error('bad');
-      }).catch(function(){
-        btn.disabled=false;btn.textContent='Send request';
-        note.textContent='That didn\'t go through. Please try again, or call 425-315-5179 or email Timsequipment@gmail.com.';
-        note.hidden=false;
-      });
-    });
-  }
   var box=document.getElementById('sideBox');
   if(box){
     var mq=window.matchMedia('(max-width:900px)');
