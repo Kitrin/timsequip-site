@@ -311,6 +311,8 @@ body::before{background:var(--head-bg)}
 .reach-card .big,.reach-card .big:visited{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,4.2vw,2.8rem);line-height:1.05;text-decoration:none;color:var(--fg);overflow-wrap:anywhere;user-select:all}
 .reach-card .big:hover{color:var(--blue)}
 .reach-card p{color:var(--steel)}
+.reach-wide{grid-column:1/-1}
+.reach-card address.big{font-style:normal}
 .reach-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:auto;padding-top:.3rem}
 .btn.line{background:transparent;color:var(--blue)}
 .btn.line:hover{background:var(--blue);color:#fff}
